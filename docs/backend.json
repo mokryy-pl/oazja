@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "MenuItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MenuItem",
+      "type": "object",
+      "description": "Represents a menu item in the restaurant.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the menu item."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the menu item."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the menu item, including ingredients."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the menu item in the local currency."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category the menu item belongs to (e.g., Appetizers, Main Courses)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image representing the menu item.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "category"
+      ]
+    },
+    "Reservation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Reservation",
+      "type": "object",
+      "description": "Represents a reservation made by a customer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the reservation."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the person making the reservation."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the person making the reservation.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the person making the reservation."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the reservation.",
+          "format": "date-time"
+        },
+        "time": {
+          "type": "string",
+          "description": "Time of the reservation."
+        },
+        "people": {
+          "type": "number",
+          "description": "Number of people for the reservation."
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional message from the person making the reservation."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp of when the reservation was made.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "phone",
+        "date",
+        "time",
+        "people",
+        "timestamp"
+      ]
+    },
+    "RestaurantSettings": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RestaurantSettings",
+      "type": "object",
+      "description": "Contains settings and contact information for the restaurant.  There should only be one document of this type.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the settings document. Should be a constant, known ID."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Restaurant's phone number."
+        },
+        "email": {
+          "type": "string",
+          "description": "Restaurant's email address.",
+          "format": "email"
+        },
+        "address": {
+          "type": "string",
+          "description": "Restaurant's physical address."
+        },
+        "openingHours": {
+          "type": "array",
+          "description": "Restaurant's opening hours.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "phone",
+        "email",
+        "address",
+        "openingHours"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/menu/{menuItemId}",
+        "definition": {
+          "entityName": "MenuItem",
+          "schema": {
+            "$ref": "#/backend/entities/MenuItem"
+          },
+          "description": "Stores individual menu items.  'menuItemId' is the unique identifier for each item.",
+          "params": [
+            {
+              "name": "menuItemId",
+              "description": "The unique ID of the menu item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/settings/{settingsId}",
+        "definition": {
+          "entityName": "RestaurantSettings",
+          "schema": {
+            "$ref": "#/backend/entities/RestaurantSettings"
+          },
+          "description": "Stores restaurant settings and contact information.  'settingsId' should be a constant, known ID (e.g., 'oazja_settings').",
+          "params": [
+            {
+              "name": "settingsId",
+              "description": "The unique ID for the settings document (e.g., 'oazja_settings')."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/reservations/{reservationId}",
+        "definition": {
+          "entityName": "Reservation",
+          "schema": {
+            "$ref": "#/backend/entities/Reservation"
+          },
+          "description": "Stores reservation requests. 'reservationId' is the unique identifier for each reservation.",
+          "params": [
+            {
+              "name": "reservationId",
+              "description": "The unique ID of the reservation."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the Oazja restaurant website's features, including menu display, reservations, contact information, and SEO optimization. It prioritizes simplicity and ease of management. The structure uses structural segregation to separate the menu items, restaurant settings, and reservations into distinct collections.\n\n*   **Authorization Independence:** No security rules will rely on `get()` calls. Security will be straightforward, likely based on open access for reading menu items and settings, and potentially requiring authentication for managing reservations (if needed, managed by restaurant staff).\n*   **QAPs:** Listing menu items and accessing restaurant settings is open to all users, facilitated by the segregation of data. Reservation management (if protected) would be enforced at the collection level.\n*   **SEO:** While the data structure itself doesn't directly handle SEO, the data within Firestore (menu descriptions, restaurant info) will be used by the Next.js application to generate meta titles and descriptions."
+  }
+}

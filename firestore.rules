@@ -1,0 +1,117 @@
+/**
+ * This ruleset enforces a security model for a public-facing restaurant website.
+ *
+ * Core Philosophy:
+ * The security model is designed for simplicity and public accessibility for essential
+ * information, while protecting sensitive user data. It prioritizes a "secure by default"
+ * posture for data that should not be managed by clients (e.g., menu items) and for
+ * user-submitted data (reservations).
+ *
+ * Data Structure:
+ * The data is organized into three distinct, top-level collections:
+ * 1. /menu: Contains publicly viewable menu items.
+ * 2. /settings: Contains a single document with public restaurant contact information.
+ * 3. /reservations: Stores reservation requests submitted by users.
+ *
+ * Key Security Decisions:
+ * - Public Read, Admin Write: The '/menu' and '/settings' collections are publicly
+ *   readable by anyone, including unauthenticated users, to allow the website to
+ *   display this information. All write operations (create, update, delete) are
+ *   denied from the client to ensure this data is only managed through a trusted
+ *   backend or the Firebase Console.
+ * - Submit-Only Reservations: The '/reservations' collection is locked down to protect
+ *   the privacy of customers. Any user (authenticated or anonymous) can create a
+ *   new reservation, but no one can read, list, update, or delete any reservation
+ *   data via the client. This prevents users from seeing each other's personal information.
+ * - No `get()` Calls: The rules are structured to avoid cross-document reads (`get()`),
+ *   ensuring high performance and lower costs. This is achieved by using flat collections
+ *   with simple, direct access rules.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for readability and reuse.
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description
+     *   Rules for the 'menu' collection, which stores all restaurant menu items.
+     *   This data is public and read-only for all clients.
+     * @path
+     *   /menu/{menuItemId}
+     * @allow
+     *   (get) Any user, signed in or not, can fetch a specific menu item.
+     *   (list) Any user, signed in or not, can list all menu items.
+     * @deny
+     *   (create) A client application cannot create a new menu item.
+     *   (update) A client application cannot modify an existing menu item.
+     * @principle
+     *   Public Read with Admin-Only Writes. Client-side writes are disabled to ensure
+     *   data integrity. Content should be managed via the Firebase Console or a
+     *   trusted server environment.
+     */
+    match /menu/{menuItemId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description
+     *   Rules for the 'settings' collection, which stores the restaurant's contact
+     *   information and opening hours. This data is public and read-only.
+     * @path
+     *   /settings/{settingsId}
+     * @allow
+     *   (get) Any user, signed in or not, can fetch the restaurant settings.
+     *   (list) Any user, signed in or not, can query the settings collection.
+     * @deny
+     *   (create) A client application cannot create a new settings document.
+     * @principle
+     *   Public Read with Admin-Only Writes. Client-side writes are disabled to ensure
+     *   data integrity. Content should be managed via the Firebase Console or a
+     *   trusted server environment.
+     */
+    match /settings/{settingsId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description
+     *   Rules for the 'reservations' collection. This collection uses a "write-once"
+     *   or "submit-only" model to protect user privacy.
+     * @path
+     *   /reservations/{reservationId}
+     * @allow
+     *   (create) Any user, signed in or anonymous, can create a new reservation.
+     * @deny
+     *   (get) No user can read any specific reservation to protect personal data.
+     *   (list) No user can list the reservations collection.
+     *   (update) No user can modify a reservation after it has been submitted.
+     * @principle
+     *   Protects User Privacy. By allowing creation but denying all read and other
+     *   write access, the system can accept new reservations from a public form
+     *   without exposing the personal information of any customer.
+     */
+    match /reservations/{reservationId} {
+      allow create: if true;
+      allow get: if false;
+      allow list: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
