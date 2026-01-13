@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Mail, Phone, MapPin, Lock } from 'lucide-react';
 import Link from 'next/link';
 
 const Footer = () => {
@@ -56,6 +56,12 @@ const Footer = () => {
         </div>
         <div className="mt-12 border-t border-border pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Oazja Wrocław. Wszelkie prawa zastrzeżone.</p>
+           <div className="mt-4">
+            <Link href="/admin/reservations" className="inline-flex items-center gap-1 text-xs hover:text-primary transition-colors">
+              <Lock className="h-3 w-3" />
+              Panel Administratora
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

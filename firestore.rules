@@ -19,10 +19,8 @@
  *   display this information. All write operations (create, update, delete) are
  *   denied from the client to ensure this data is only managed through a trusted
  *   backend or the Firebase Console.
- * - Submit-Only Reservations: The '/reservations' collection is locked down to protect
- *   the privacy of customers. Any user (authenticated or anonymous) can create a
- *   new reservation, but no one can read, list, update, or delete any reservation
- *   data via the client. This prevents users from seeing each other's personal information.
+ * - Submit-Only Reservations (Public), Admin-Read (Protected): The '/reservations' 
+ *   collection is designed for both public submission and private viewing.
  * - No `get()` Calls: The rules are structured to avoid cross-document reads (`get()`),
  *   ensuring high performance and lower costs. This is achieved by using flat collections
  *   with simple, direct access rules.
@@ -30,8 +28,6 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Helper functions for readability and reuse.
 
     /**
      * Checks if the user is authenticated.
@@ -46,16 +42,6 @@ service cloud.firestore {
      *   This data is public and read-only for all clients.
      * @path
      *   /menu/{menuItemId}
-     * @allow
-     *   (get) Any user, signed in or not, can fetch a specific menu item.
-     *   (list) Any user, signed in or not, can list all menu items.
-     * @deny
-     *   (create) A client application cannot create a new menu item.
-     *   (update) A client application cannot modify an existing menu item.
-     * @principle
-     *   Public Read with Admin-Only Writes. Client-side writes are disabled to ensure
-     *   data integrity. Content should be managed via the Firebase Console or a
-     *   trusted server environment.
      */
     match /menu/{menuItemId} {
       allow get: if true;
@@ -71,15 +57,6 @@ service cloud.firestore {
      *   information and opening hours. This data is public and read-only.
      * @path
      *   /settings/{settingsId}
-     * @allow
-     *   (get) Any user, signed in or not, can fetch the restaurant settings.
-     *   (list) Any user, signed in or not, can query the settings collection.
-     * @deny
-     *   (create) A client application cannot create a new settings document.
-     * @principle
-     *   Public Read with Admin-Only Writes. Client-side writes are disabled to ensure
-     *   data integrity. Content should be managed via the Firebase Console or a
-     *   trusted server environment.
      */
     match /settings/{settingsId} {
       allow get: if true;
@@ -91,25 +68,23 @@ service cloud.firestore {
 
     /**
      * @description
-     *   Rules for the 'reservations' collection. This collection uses a "write-once"
-     *   or "submit-only" model to protect user privacy.
+     *   Rules for the 'reservations' collection. This collection allows public creation
+     *   but restricts reads to authenticated users (i.e., the administrator).
      * @path
      *   /reservations/{reservationId}
      * @allow
      *   (create) Any user, signed in or anonymous, can create a new reservation.
+     *   (list, get) Only signed-in users can read/list reservations. This should
+     *              be further restricted to admin users in a production app.
      * @deny
-     *   (get) No user can read any specific reservation to protect personal data.
-     *   (list) No user can list the reservations collection.
-     *   (update) No user can modify a reservation after it has been submitted.
+     *   (update, delete) No client can modify or delete a reservation directly.
      * @principle
-     *   Protects User Privacy. By allowing creation but denying all read and other
-     *   write access, the system can accept new reservations from a public form
-     *   without exposing the personal information of any customer.
+     *   Protects User Privacy while allowing Admin access. Public users can submit
+     *   data, but only authorized personnel can view the collected information.
      */
     match /reservations/{reservationId} {
       allow create: if true;
-      allow get: if false;
-      allow list: if false;
+      allow list, get: if isSignedIn();
       allow update: if false;
       allow delete: if false;
     }
