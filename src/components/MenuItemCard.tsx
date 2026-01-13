@@ -12,7 +12,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
   const placeholder = PlaceHolderImages.find(p => p.id === item.imageUrl);
 
   return (
-    <Card className="flex flex-col md:flex-row overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
+    <Card className="flex flex-col md:flex-row overflow-hidden hover:shadow-2xl transition-shadow duration-300 h-full shadow-xl border-none">
       {placeholder && (
         <div className="md:w-1/3 w-full h-48 md:h-auto relative">
           <Image
@@ -27,9 +27,9 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
       )}
       <div className={`flex flex-col ${placeholder ? 'md:w-2/3' : 'w-full'}`}>
         <CardHeader>
-          <div className="flex justify-between items-start">
+          <div className="flex justify-between items-start gap-4">
             <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
-            <Badge variant="secondary" className="text-base font-semibold text-primary whitespace-nowrap">
+            <Badge variant="secondary" className="text-base font-semibold text-primary whitespace-nowrap shadow-sm">
               {item.price.toFixed(2)} zł
             </Badge>
           </div>

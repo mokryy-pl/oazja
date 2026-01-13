@@ -22,8 +22,8 @@ const Footer = () => {
               <li><Link href="/#glowna" className="hover:text-primary transition-colors">Strona Główna</Link></li>
               <li><Link href="/#menu" className="hover:text-primary transition-colors">Menu</Link></li>
               <li><Link href="/#o-nas" className="hover:text-primary transition-colors">O Nas</Link></li>
-              <li><Link href="/#rezerwacja" className="hover:text-primary transition-colors">Rezerwacja</Link></li>
               <li><Link href="/#galeria" className="hover:text-primary transition-colors">Galeria</Link></li>
+              <li><Link href="/#rezerwacja" className="hover:text-primary transition-colors">Rezerwacja</Link></li>
             </ul>
           </div>
           <div className="md:col-span-1">

@@ -24,7 +24,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center">
-      <section id="glowna" className="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center text-center text-white">
+      <section id="glowna" className="relative w-full h-[80vh] md:h-screen flex items-center justify-center text-center text-white">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -37,22 +37,22 @@ export default function Home() {
         )}
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 p-4 flex flex-col items-center">
-          <h1 className="text-5xl md:text-7xl font-bold font-headline drop-shadow-lg">Oazja</h1>
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-headline drop-shadow-lg">Oazja</h1>
           <p className="mt-4 text-lg md:text-2xl max-w-2xl drop-shadow-md">
             Autentyczna kuchnia azjatycka we Wrocławiu
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg">
               <Link href="/#dostawa">
                 <Utensils className="mr-2 h-5 w-5" /> Zamów online
               </Link>
             </Button>
-            <Button asChild size="lg" variant="secondary">
+            <Button asChild size="lg" variant="secondary" className="shadow-lg">
               <Link href="/#menu">
                 <MenuSquare className="mr-2 h-5 w-5" /> Zobacz menu
               </Link>
             </Button>
-            <Button asChild size="lg" variant="secondary">
+            <Button asChild size="lg" variant="secondary" className="shadow-lg">
               <Link href="/#rezerwacja">
                 <BookMarked className="mr-2 h-5 w-5" /> Rezerwuj stolik
               </Link>
@@ -61,20 +61,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="menu" className="w-full py-16 px-4">
+      <section id="menu" className="w-full py-20 px-4">
         <div className="container mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight font-headline sm:text-6xl">
               Nasze Menu
             </h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">
-              Odkryj bogactwo smaków autentycznej kuchni azjatyckiej.
+            <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
+              Odkryj bogactwo smaków autentycznej kuchni azjatyckiej, od klasycznych przystawek, przez aromatyczne dania główne, po rozgrzewające zupy.
             </p>
           </div>
 
           <Tabs defaultValue={categories[0]} className="w-full">
-            <div className="flex justify-center mb-8">
-              <TabsList className="grid w-full max-w-3xl grid-cols-2 sm:grid-cols-3 md:grid-cols-6 h-auto">
+            <div className="flex justify-center mb-12">
+              <TabsList className="grid w-full max-w-3xl grid-cols-2 sm:grid-cols-3 md:grid-cols-6 h-auto shadow-md">
                 {categories.map((category) => (
                   <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                 ))}
@@ -83,7 +83,7 @@ export default function Home() {
 
             {categories.map((category) => (
               <TabsContent key={category} value={category}>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {menuByCategory[category].length > 0 ? (
                     menuByCategory[category].map((item) => (
                       <MenuItemCard key={item.id} item={item} />
@@ -98,43 +98,45 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="o-nas" className="w-full bg-secondary py-16 px-4">
+      <section id="o-nas" className="w-full py-20 px-4">
         <div className="container mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight font-headline sm:text-6xl">
               O nas
             </h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
               Poznaj historię i pasję, która stoi za smakami Oazji.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 text-lg leading-relaxed">
-              <p>
-                Witaj w <span className="font-bold text-primary">Oazji</span>, Twoim porcie do kulinarnych skarbów Azji w sercu Wrocławia. Nasza restauracja narodziła się z miłości do autentycznych smaków i pragnienia dzielenia się nimi.
-              </p>
-              <p>
-                {restaurantData.description}
-              </p>
-              <p>
-                Stawiamy na przyjazną, otwartą atmosferę, gdzie każdy może poczuć się jak w domu, odkrywając nowe smaki. Zapraszamy do wspólnej podróży po azjatyckich ścieżkach kulinarnych!
-              </p>
+          <Card className="shadow-2xl overflow-hidden border-none">
+            <div className="grid md:grid-cols-2 items-center">
+              <div className="p-8 md:p-12 space-y-6 text-lg leading-relaxed">
+                <p>
+                  Witaj w <span className="font-bold text-primary">Oazji</span>, Twoim porcie do kulinarnych skarbów Azji w sercu Wrocławia. Nasza restauracja narodziła się z miłości do autentycznych smaków i pragnienia dzielenia się nimi.
+                </p>
+                <p>
+                  {restaurantData.description}
+                </p>
+                <p>
+                  Stawiamy na przyjazną, otwartą atmosferę, gdzie każdy może poczuć się jak w domu, odkrywając nowe smaki. Zapraszamy do wspólnej podróży po azjatyckich ścieżkach kulinarnych!
+                </p>
+              </div>
+              <div className="aspect-w-4 aspect-h-3 h-full w-full">
+                <Image
+                  src="https://picsum.photos/seed/about-us/800/600"
+                  alt="Wnętrze restauracji Oazja"
+                  width={800}
+                  height={600}
+                  className="object-cover h-full w-full"
+                  data-ai-hint="restaurant interior people"
+                />
+              </div>
             </div>
-            <div className="aspect-w-4 aspect-h-3">
-              <Image
-                src="https://picsum.photos/seed/about-us/800/600"
-                alt="Wnętrze restauracji Oazja"
-                width={800}
-                height={600}
-                className="rounded-lg shadow-xl object-cover"
-                data-ai-hint="restaurant interior people"
-              />
-            </div>
-          </div>
-
+          </Card>
+          
           <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <Card>
+            <Card className="shadow-xl border-none">
               <CardHeader>
                 <CardTitle className="flex items-center justify-center gap-2">
                   <MapPin className="h-6 w-6 text-primary" /> Adres
@@ -144,10 +146,10 @@ export default function Home() {
                 <p>{settings.address}</p>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="shadow-xl border-none">
               <CardHeader>
                 <CardTitle className="flex items-center justify-center gap-2">
-                  <Phone className="h-6 w-6 text-primary" /> Telefon & Email
+                  <Phone className="h-6 w-6 text-primary" /> Kontakt
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -155,7 +157,7 @@ export default function Home() {
                 <a href={`mailto:${settings.email}`} className="block hover:text-primary">{settings.email}</a>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="shadow-xl border-none">
               <CardHeader>
                 <CardTitle className="flex items-center justify-center gap-2">
                   <Clock className="h-6 w-6 text-primary" /> Godziny otwarcia
@@ -163,7 +165,7 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 {Object.entries(settings.openingHours).map(([day, hours]) => (
-                  <p key={day}>{day}: {hours}</p>
+                  <p key={day} className="text-sm">{day}: <strong>{hours}</strong></p>
                 ))}
               </CardContent>
             </Card>
@@ -171,19 +173,21 @@ export default function Home() {
 
           <div className="mt-20">
             <h3 className="text-3xl font-bold text-center mb-8 font-headline">Jak do nas trafić?</h3>
-            <RestaurantMap />
+            <div className="shadow-2xl rounded-lg overflow-hidden border-none">
+              <RestaurantMap />
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="galeria" className="w-full max-w-6xl mx-auto py-16 px-4">
-        <div className="text-center mb-12">
+      <section id="galeria" className="w-full max-w-7xl mx-auto py-20 px-4">
+        <div className="text-center mb-16">
           <h2 className="text-4xl font-bold tracking-tight font-headline sm:text-6xl">Galeria</h2>
-          <p className="mt-2 text-lg text-muted-foreground">Nasze wnętrza i dania, które Cię zachwycą.</p>
+          <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">Nasze wnętrza i dania, które Cię zachwycą.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {galleryImages.map((image) => (
-            <div key={image.id} className="group aspect-w-1 aspect-h-1 block w-full overflow-hidden rounded-lg bg-gray-100 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-gray-100">
+            <div key={image.id} className="group aspect-w-1 aspect-h-1 block w-full overflow-hidden rounded-lg bg-gray-100 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-gray-100 shadow-lg hover:shadow-2xl transition-shadow duration-300">
               <Image
                 src={image.imageUrl}
                 alt={image.description}
@@ -200,19 +204,19 @@ export default function Home() {
         </div>
       </section>
       
-      <section id="dostawa" className="w-full bg-secondary py-16">
-        <div className="container mx-auto px-4">
-          <div className="text-center">
+      <section id="dostawa" className="w-full py-20 px-4">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight font-headline sm:text-6xl">
               Zamów online
             </h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
               Ciesz się smakami Oazji w zaciszu własnego domu. Zamów z dostawą przez naszych partnerów.
             </p>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card className="hover:shadow-xl transition-shadow duration-300">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card className="hover:shadow-2xl transition-shadow duration-300 shadow-xl border-none">
               <CardHeader>
                 <CardTitle className="text-2xl font-bold">Pyszne.pl</CardTitle>
                 <CardDescription>Szybka i wygodna dostawa</CardDescription>
@@ -230,7 +234,7 @@ export default function Home() {
                 <p className="mb-6 text-muted-foreground">
                   Znajdź nas na Pyszne.pl i zamów swoje ulubione dania kilkoma kliknięciami.
                 </p>
-                <Button asChild size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                <Button asChild size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg">
                   <a href="#" target="_blank" rel="noopener noreferrer">
                     Zamów na Pyszne.pl
                   </a>
@@ -238,7 +242,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-xl transition-shadow duration-300">
+            <Card className="hover:shadow-2xl transition-shadow duration-300 shadow-xl border-none">
               <CardHeader>
                 <CardTitle className="text-2xl font-bold">Wolt</CardTitle>
                 <CardDescription>Błyskawicznie pod Twoje drzwi</CardDescription>
@@ -256,7 +260,7 @@ export default function Home() {
                 <p className="mb-6 text-muted-foreground">
                   Skorzystaj z aplikacji Wolt, aby otrzymać zamówienie ekspresowo.
                 </p>
-                <Button asChild size="lg" className="w-full">
+                <Button asChild size="lg" className="w-full shadow-lg">
                   <a href="#" target="_blank" rel="noopener noreferrer">
                     Zamów na Wolt
                   </a>
@@ -267,7 +271,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="rezerwacja" className="w-full py-16 px-4">
+      <section id="rezerwacja" className="w-full py-20 px-4">
          <div className="container mx-auto max-w-4xl">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold tracking-tight font-headline sm:text-6xl">
@@ -278,7 +282,7 @@ export default function Home() {
               </p>
             </div>
 
-            <Card className="shadow-lg">
+            <Card className="shadow-2xl border-none">
               <CardHeader>
                 <CardTitle>Formularz rezerwacji</CardTitle>
                 <CardDescription>
