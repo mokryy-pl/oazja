@@ -1,3 +1,136 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Widok na nowoczesne i przytulne wnętrze restauracji Oazja",
+      "imageUrl": "https://images.unsplash.com/photo-1613274554329-70f997f5789f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZXN0YXVyYW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY4MjQ4NjQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant interior"
+    },
+    {
+      "id": "gallery1",
+      "description": "Zbliżenie na apetyczne danie azjatyckie",
+      "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhc2lhbiUyMGZvb2R8ZW58MHx8fHwxNzY4MjQ1NzQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "asian food"
+    },
+    {
+      "id": "gallery2",
+      "description": "Szef kuchni przygotowujący danie",
+      "imageUrl": "https://images.unsplash.com/photo-1581349485608-9469926a8e5e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hlZiUyMGNvb2tpbmd8ZW58MHx8fHwxNzY4MjU4MTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chef cooking"
+    },
+    {
+      "id": "gallery3",
+      "description": "Elegancki stół w restauracji Oazja",
+      "imageUrl": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN0YXVyYW50JTIwdGFibGV8ZW58MHx8fHwxNzY4MjU2MTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant table"
+    },
+    {
+      "id": "gallery4",
+      "description": "Uśmiechnięci goście cieszący się posiłkiem",
+      "imageUrl": "https://images.unsplash.com/photo-1623123726825-6e3487e7a15e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZW9wbGUlMjBlYXRpbmd8ZW58MHx8fHwxNzY4MjYxNzU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people eating"
+    },
+    {
+      "id": "gallery5",
+      "description": "Detal dekoracji w restauracji",
+      "imageUrl": "https://images.unsplash.com/photo-1683442076910-ff94ae93aa4b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50JTIwZGVjb3J8ZW58MHx8fHwxNzY4MjU4MTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant decor"
+    },
+    {
+      "id": "gallery6",
+      "description": "Kolorowe koktajle na barze",
+      "imageUrl": "https://images.unsplash.com/photo-1647776111151-8a2257dbbc8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb2NrdGFpbHMlMjBiYXJ8ZW58MHx8fHwxNzY4MzE2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cocktails bar"
+    },
+    {
+      "id": "menu-spring-rolls",
+      "description": "Chrupiące sajgonki",
+      "imageUrl": "https://images.unsplash.com/photo-1582454235987-1e597bafcf58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzcHJpbmclMjByb2xsc3xlbnwwfHx8fDE3NjgyOTM1Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spring rolls"
+    },
+    {
+      "id": "menu-gyoza",
+      "description": "Pierożki Gyoza",
+      "imageUrl": "https://images.unsplash.com/photo-1667474667223-bf26ff0db2a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxneW96YSUyMGR1bXBsaW5nc3xlbnwwfHx8fDE3NjgzMTYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gyoza dumplings"
+    },
+    {
+      "id": "menu-edamame",
+      "description": "Strączki edamame",
+      "imageUrl": "https://images.unsplash.com/photo-1646470624234-3f3cb1e7694d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlZGFtYW1lJTIwYmVhbnN8ZW58MHx8fHwxNzY4MzE2MzY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "edamame beans"
+    },
+    {
+      "id": "menu-bao-pork",
+      "description": "Bułeczka bao z boczkiem",
+      "imageUrl": "https://images.unsplash.com/photo-1709203792324-7b3cb7daa458?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3JrJTIwYmFvfGVufDB8fHx8MTc2ODMxNjM2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pork bao"
+    },
+    {
+      "id": "menu-bao-shrimp",
+      "description": "Bułeczka bao z krewetkami",
+      "imageUrl": "https://images.unsplash.com/photo-1759244566095-d6047dfde9c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzaHJpbXAlMjBiYW98ZW58MHx8fHwxNzY4MzE2MzY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shrimp bao"
+    },
+    {
+      "id": "menu-pad-thai",
+      "description": "Danie Pad Thai",
+      "imageUrl": "https://images.unsplash.com/photo-1707546944460-dda9069b9c1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYWQlMjB0aGFpfGVufDB8fHx8MTc2ODIyODY3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pad thai"
+    },
+    {
+      "id": "menu-teriyaki",
+      "description": "Kurczak Teriyaki",
+      "imageUrl": "https://images.unsplash.com/photo-1706543051894-879487d26f4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZXJpeWFraSUyMGNoaWNrZW58ZW58MHx8fHwxNzY4MzE2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teriyaki chicken"
+    },
+    {
+      "id": "menu-beef-thai",
+      "description": "Wołowina po tajsku",
+      "imageUrl": "https://images.unsplash.com/photo-1761038060597-b894af0092b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0aGFpJTIwYmVlZnxlbnwwfHx8fDE3NjgzMTYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "thai beef"
+    },
+    {
+      "id": "menu-ramen-shoyu",
+      "description": "Zupa ramen Shoyu",
+      "imageUrl": "https://images.unsplash.com/photo-1766871139455-e71da53674fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzaG95dSUyMHJhbWVufGVufDB8fHx8MTc2ODMxNjM2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shoyu ramen"
+    },
+    {
+      "id": "menu-ramen-miso",
+      "description": "Zupa ramen Miso",
+      "imageUrl": "https://images.unsplash.com/photo-1766871139455-e71da53674fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtaXNvJTIwcmFtZW58ZW58MHx8fHwxNzY4MzE2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "miso ramen"
+    },
+    {
+      "id": "menu-tom-yum",
+      "description": "Zupa Tom Yum",
+      "imageUrl": "https://images.unsplash.com/photo-1627703737110-4b6c2633cc16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0b20lMjB5dW18ZW58MHx8fHwxNzY4MzE2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tom yum"
+    },
+    {
+      "id": "menu-kimchi",
+      "description": "Tradycyjne kimchi",
+      "imageUrl": "https://images.unsplash.com/photo-1652265541147-560e6464aaf3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxraW1jaGklMjBzaWRlfGVufDB8fHx8MTc2ODMxNjM2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kimchi side"
+    },
+    {
+      "id": "menu-rice",
+      "description": "Miseczka ryżu",
+      "imageUrl": "https://images.unsplash.com/photo-1628521061262-19b5cdb7eee5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyaWNlJTIwYm93bHxlbnwwfHx8fDE3NjgyMjE4NDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice bowl"
+    },
+    {
+      "id": "menu-tea",
+      "description": "Filiżanka herbaty",
+      "imageUrl": "https://images.unsplash.com/photo-1561921050-7bcfa42fed9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjdXAlMjB0ZWF8ZW58MHx8fHwxNzY4MzE2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cup tea"
+    },
+    {
+      "id": "menu-matcha",
+      "description": "Matcha latte",
+      "imageUrl": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYXRjaGElMjBsYXR0ZXxlbnwwfHx8fDE3NjgyMTk1ODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "matcha latte"
+    }
+  ]
 }
