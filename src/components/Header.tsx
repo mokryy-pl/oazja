@@ -9,22 +9,36 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/s
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '/', label: 'Główna' },
-  { href: '/menu', label: 'Menu' },
-  { href: '/o-nas', label: 'O Nas' },
-  { href: '/galeria', label: 'Galeria' },
-  { href: '/rezerwacja', label: 'Rezerwacja' },
+  { href: '/#glowna', label: 'Główna' },
+  { href: '/#menu', label: 'Menu' },
+  { href: '/#o-nas', label: 'O Nas' },
+  { href: '/#galeria', label: 'Galeria' },
+  { href: '/#rezerwacja', label: 'Rezerwacja' },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+      
+      const sections = navLinks.map(link => document.getElementById(link.href.substring(2)));
+      let currentSection = '';
+
+      sections.forEach(section => {
+        if (section && window.scrollY >= section.offsetTop - 100) {
+          currentSection = section.id;
+        }
+      });
+      setActiveSection(currentSection);
     };
+    
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); 
+    
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -33,7 +47,7 @@ export default function Header() {
       href={href}
       className={cn(
         'transition-colors hover:text-primary',
-        pathname === href ? 'text-primary font-semibold' : 'text-foreground'
+        activeSection === href.substring(2) ? 'text-primary font-semibold' : 'text-foreground'
       )}
     >
       {children}
@@ -46,7 +60,7 @@ export default function Header() {
         href={href}
         className={cn(
           'block p-4 text-lg font-medium transition-colors hover:bg-secondary',
-          pathname === href ? 'text-primary' : 'text-foreground'
+          activeSection === href.substring(2) ? 'text-primary' : 'text-foreground'
         )}
       >
         {children}
@@ -63,7 +77,7 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-2 text-2xl font-bold font-headline text-primary">
+          <Link href="/#glowna" className="flex items-center gap-2 text-2xl font-bold font-headline text-primary">
             <Leaf size={28} />
             <span>Oazja</span>
           </Link>
@@ -79,7 +93,7 @@ export default function Header() {
           
           <div className="flex items-center gap-4">
              <Button asChild className="hidden md:flex bg-accent hover:bg-accent/90 text-accent-foreground">
-              <Link href="/dostawa">
+              <Link href="/#dostawa">
                 <Utensils className="mr-2 h-4 w-4" /> Zamów online
               </Link>
             </Button>
@@ -96,7 +110,7 @@ export default function Header() {
                 <SheetContent side="right" className="w-full sm:w-[320px] p-0">
                   <div className="flex flex-col h-full">
                     <div className="p-4 border-b flex justify-between items-center">
-                       <Link href="/" className="flex items-center gap-2 text-2xl font-bold font-headline text-primary">
+                       <Link href="/#glowna" className="flex items-center gap-2 text-2xl font-bold font-headline text-primary">
                         <Leaf size={28} />
                         <span>Oazja</span>
                       </Link>
@@ -113,7 +127,7 @@ export default function Header() {
                     </nav>
                     <div className="p-4 border-t">
                       <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-                        <Link href="/dostawa">
+                        <Link href="/#dostawa">
                           <Utensils className="mr-2 h-4 w-4" /> Zamów online
                         </Link>
                       </Button>
