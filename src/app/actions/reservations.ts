@@ -1,5 +1,8 @@
 'use server';
 
+import { initializeFirebase } from '@/firebase';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection } from 'firebase/firestore';
 import { z } from 'zod';
 
 const reservationSchema = z.object({
@@ -20,19 +23,15 @@ export async function addReservation(data: unknown) {
   }
 
   try {
+    const { firestore } = initializeFirebase();
+    const reservationsCol = collection(firestore, 'reservations');
+    
     const reservationData = {
       ...parsed.data,
       timestamp: new Date(),
     };
-
-    // In a real application, you would save this to Firestore:
-    // import { db } from '@/lib/firebase/firestore';
-    // await db.collection('reservations').add(reservationData);
-    console.log('Reservation would be saved to Firestore:', reservationData);
-
-    // And send an email notification:
-    // await sendReservationEmail(reservationData);
-    console.log('Email notification would be sent for:', reservationData.email);
+    
+    addDocumentNonBlocking(reservationsCol, reservationData);
 
     return { success: true };
   } catch (error) {
