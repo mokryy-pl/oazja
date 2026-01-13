@@ -111,31 +111,25 @@ export default function ReservationsPage() {
         );
     }
 
-    // TODO: Zabezpieczyć tę stronę!
-    // Poniższy kod jest uproszczony. W prawdziwej aplikacji należałoby zaimplementować
-    // pełny system logowania (np. przez email/hasło) i sprawdzać, czy użytkownik
-    // ma odpowiednie uprawnienia (np. rolę 'admin') przed wyświetleniem danych.
-    // Reguły Firestore również powinny zostać odpowiednio zaostrzone.
-
-    // if (!user) {
-    //     return (
-    //         <div className="container mx-auto py-10 px-4 text-center">
-    //             <Card className="max-w-md mx-auto shadow-2xl">
-    //                 <CardHeader>
-    //                     <CardTitle>Dostęp zastrzeżony</CardTitle>
-    //                     <CardDescription>
-    //                         Musisz być zalogowany, aby zobaczyć tę stronę.
-    //                     </CardDescription>
-    //                 </CardHeader>
-    //                 <CardContent>
-    //                      <Button asChild>
-    //                         <Link href="/login">Zaloguj się</Link>
-    //                      </Button>
-    //                 </CardContent>
-    //             </Card>
-    //         </div>
-    //     );
-    // }
+    if (!user) {
+        return (
+            <div className="container mx-auto py-10 px-4 text-center">
+                <Card className="max-w-md mx-auto shadow-2xl">
+                    <CardHeader>
+                        <CardTitle>Dostęp zastrzeżony</CardTitle>
+                        <CardDescription>
+                            Musisz być zalogowany, aby zobaczyć tę stronę.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <Button asChild>
+                            <Link href="/login">Zaloguj się</Link>
+                         </Button>
+                    </CardContent>
+                </Card>
+            </div>
+        );
+    }
 
     return (
         <div className="container mx-auto py-10 px-4">
